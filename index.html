@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEPLOSTIL.KZ — №1 Завод Казахстана | Не штукатурьте! Не утепляйте!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .hero-bg { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://picsum.photos/id/1015/2000/1200') center/cover; }
+    .card-hover:hover { transform: scale(1.08); box-shadow: 0 0 40px rgba(249, 115, 22, 0.5); }
+    .cta-pulse { animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .whatsapp-float { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white font-sans">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 w-full bg-black/95 z-50 border-b border-orange-500">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="text-4xl font-black text-orange-500 tracking-tighter">TEPLO</span>
+        <span class="text-4xl font-black tracking-tighter">STIL</span>
+      </div>
+      <a href="tel:+77071010122" class="text-2xl font-bold flex items-center gap-3 hover:text-orange-500">
+        <i class="fas fa-phone"></i> +7 707 101 01 22
+      </a>
+      <button onclick="showPopup()" class="bg-orange-500 hover:bg-orange-600 px-10 py-4 rounded-2xl font-black text-xl cta-pulse">ПОЛУЧИТЬ РАСЧЁТ ЗА 5 МИН</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg min-h-screen flex items-center pt-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <div class="inline-block bg-red-600 text-white px-6 py-2 rounded-full font-bold text-xl mb-6">АКЦИЯ! —15% до конца недели</div>
+      <h1 class="text-6xl md:text-7xl font-black leading-none mb-6">
+        НЕ ШТУКАТУРЬТЕ!<br>НЕ УТЕПЛЯЙТЕ!<br><span class="text-orange-500">ПРОСТО СДЕЛАЙ ДОМ ИДЕАЛЬНЫМ</span>
+      </h1>
+      <p class="text-3xl md:text-4xl mb-10">Фасадные термопанели TEPLOSTIL — завод №1 Казахстана</p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center">
+        <button onclick="showPopup()" class="bg-orange-500 hover:bg-orange-600 text-3xl font-black px-16 py-7 rounded-3xl cta-pulse">ЗАКАЗАТЬ СЕГОДНЯ</button>
+        <a href="#quiz" class="border-4 border-white hover:border-orange-500 text-3xl font-black px-16 py-7 rounded-3xl">ПРОЙТИ КВИЗ</a>
+      </div>
+      <div class="mt-12 flex justify-center gap-12 text-lg">
+        <div class="flex items-center gap-3"><i class="fas fa-medal text-3xl text-orange-500"></i> 25 лет гарантии</div>
+        <div class="flex items-center gap-3"><i class="fas fa-truck text-3xl text-orange-500"></i> Изготовление 7 дней</div>
+        <div class="flex items-center gap-3"><i class="fas fa-clock text-3xl text-orange-500"></i> Монтаж 1–2 дня</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/77071010122?text=Здравствуйте!%20Хочу%20расчёт%20фасада%20для%20моего%20дома" target="_blank" class="whatsapp-float bg-green-500 hover:bg-green-600 text-white w-20 h-20 rounded-full flex items-center justify-center shadow-2xl text-4xl">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- КВИЗ -->
+  <section id="quiz" class="py-24 bg-zinc-900">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-6xl font-black text-center mb-4">Определи свой тип покупателя</h2>
+      <p class="text-center text-2xl text-zinc-400 mb-12">Грант Кардон: знаешь тип — продаёшь в 10 раз быстрее</p>
+      
+      <div id="quiz-start" class="grid grid-cols-1 md:grid-cols-5 gap-6">
+        <!-- 5 типов -->
+        <div onclick="selectType(1)" class="bg-zinc-800 p-8 rounded-3xl cursor-pointer card-hover text-center">
+          <div class="text-7xl mb-4">🔥</div>
+          <h3 class="text-2xl font-bold text-orange-500">Need Buyer</h3>
+          <p class="text-sm mt-2">Хочу тёплый дом прямо сейчас</p>
+        </div>
+        <!-- Повторяй для 2-5 (Bargain, Impulsive, Wanderer, Habitual) -->
+        <div onclick="selectType(2)" class="bg-zinc-800 p-8 rounded-3xl cursor-pointer card-hover text-center">
+          <div class="text-7xl mb-4">💰</div>
+          <h3 class="text-2xl font-bold text-orange-500">Bargain Hunter</h3>
+          <p class="text-sm mt-2">Хочу максимальную выгоду</p>
+        </div>
+        <div onclick="selectType(3)" class="bg-zinc-800 p-8 rounded-3xl cursor-pointer card-hover text-center border-4 border-orange-500 relative">
+          <div class="absolute -top-4 right-4 bg-red-600 px-4 py-1 rounded-full text-xs font-black">СКИДКА СЕГОДНЯ</div>
+          <div class="text-7xl mb-4">⚡</div>
+          <h3 class="text-2xl font-bold text-orange-500">Impulsive Buyer</h3>
+          <p class="text-sm mt-2">Видел → захотел → купил</p>
+        </div>
+        <div onclick="selectType(4)" class="bg-zinc-800 p-8 rounded-3xl cursor-pointer card-hover text-center">
+          <div class="text-7xl mb-4">🧭</div>
+          <h3 class="text-2xl font-bold text-orange-500">Wanderer</h3>
+          <p class="text-sm mt-2">Просто смотрю красивые дома</p>
+        </div>
+        <div onclick="selectType(5)" class="bg-zinc-800 p-8 rounded-3xl cursor-pointer card-hover text-center">
+          <div class="text-7xl mb-4">🔄</div>
+          <h3 class="text-2xl font-bold text-orange-500">Habitual / Seasonal</h3>
+          <p class="text-sm mt-2">Строю второй дом</p>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="hidden text-center py-12">
+        <h3 id="result-title" class="text-5xl font-black text-orange-500 mb-6"></h3>
+        <p id="result-text" class="text-2xl mb-8"></p>
+        <button onclick="showPopup()" class="bg-orange-500 text-3xl font-black px-16 py-6 rounded-3xl">ПОЛУЧИТЬ СПЕЦПРЕДЛОЖЕНИЕ ДЛЯ МОЕГО ТИПА</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВИДЕО -->
+  <section class="py-24 bg-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-5xl font-black text-center mb-12">Смотри, как это работает на реальных домах</h2>
+      <div class="aspect-video bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl">
+        <iframe class="w-full h-full" src="https://www.youtube.com/embed/qYyPrv_jGHg" title="Презентация TEPLOSTIL" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <p class="text-center mt-8 text-zinc-400">Официальное видео завода TEPLOSTIL</p>
+    </div>
+  </section>
+
+  <!-- 4 МОТИВА -->
+  <section class="py-24 bg-zinc-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-black text-center mb-16">Почему выбирают именно нас</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center"><div class="text-7xl mb-6">🎨</div><h3 class="text-3xl font-bold">Appearance</h3><p>13 текстур под кирпич, камень, дерево</p></div>
+        <div class="text-center"><div class="text-7xl mb-6">⚙️</div><h3 class="text-3xl font-bold">Performance</h3><p>3 вида утеплителя: ПСБ, ППУ, минвата</p></div>
+        <div class="text-center"><div class="text-7xl mb-6">💵</div><h3 class="text-3xl font-bold">Economical</h3><p>Экономия до 45% на отоплении</p></div>
+        <div class="text-center"><div class="text-7xl mb-6">🛡️</div><h3 class="text-3xl font-bold">Safety</h3><p>Г1, -40°C, землетрясения, 25 лет</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ ТЕКСТУР -->
+  <section id="catalog" class="py-24 bg-black">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-black text-center mb-12">Выбери свой стиль (13 текстур)</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <!-- Замени src на свои реальные фото с сайта/Instagram -->
+        <div><img src="https://picsum.photos/id/1016/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Рваный руст</p></div>
+        <div><img src="https://picsum.photos/id/201/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Классика кирпич</p></div>
+        <div><img src="https://picsum.photos/id/301/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Кассета</p></div>
+        <div><img src="https://picsum.photos/id/401/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Ою</p></div>
+        <div><img src="https://picsum.photos/id/501/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Короед</p></div>
+        <div><img src="https://picsum.photos/id/601/600/600" class="rounded-3xl"><p class="text-center font-bold mt-3">Дикий камень</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОР -->
+  <section id="calc" class="py-24 bg-gradient-to-b from-black to-zinc-900">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-6xl font-black text-center mb-10">Сколько ты сэкономишь за 25 лет?</h2>
+      <div class="bg-zinc-900 rounded-3xl p-12">
+        <input id="area" type="number" value="180" class="w-full bg-zinc-800 text-5xl p-8 rounded-2xl text-center mb-8">
+        <button onclick="calculate()" class="w-full bg-orange-500 text-3xl py-8 font-black rounded-3xl">РАССЧИТАТЬ ЭКОНОМИЮ</button>
+        <div id="result" class="hidden mt-12 text-5xl font-black text-center text-orange-500">
+          Ты сэкономишь <span id="save" class="text-7xl">9 900 000</span> тенге
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛЬНЫЙ УДАР -->
+  <section class="py-32 bg-orange-500 text-black text-center">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-6xl font-black mb-8">Готов сделать самый красивый и тёплый дом в районе?</h2>
+      <form id="mainForm" class="max-w-lg mx-auto space-y-6">
+        <input type="text" placeholder="Имя" class="w-full p-7 text-2xl rounded-3xl" required>
+        <input type="tel" placeholder="Телефон *" class="w-full p-7 text-2xl rounded-3xl" required>
+        <button type="submit" class="w-full bg-black text-white py-8 text-3xl font-black rounded-3xl">ОТПРАВИТЬ ЗАЯВКУ И ПОЛУЧИТЬ ПОДАРОК</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- POPUP -->
+  <div id="popup" class="hidden fixed inset-0 bg-black/95 z-[999] flex items-center justify-center">
+    <div class="bg-zinc-900 p-12 rounded-3xl max-w-md w-full mx-4 relative">
+      <button onclick="hidePopup()" class="absolute top-6 right-6 text-3xl">✕</button>
+      <h3 class="text-4xl font-black text-orange-500 text-center mb-8">Осталось меньше 2 часов до конца акции!</h3>
+      <form onsubmit="submitLead(event)" class="space-y-6">
+        <input type="text" placeholder="Имя" class="w-full p-6 bg-zinc-800 rounded-2xl text-xl" required>
+        <input type="tel" placeholder="Телефон" class="w-full p-6 bg-zinc-800 rounded-2xl text-xl" required>
+        <button type="submit" class="w-full bg-orange-500 py-8 text-3xl font-black rounded-3xl">ЗАБРОНИРОВАТЬ —15%</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bg-black py-16 text-center">
+    <p class="text-2xl">TEPLOSTIL — Казахстанский завод №1</p>
+    <p class="mt-4">Алматы, 7-я улица 130/7 • +7 707 101 01 22 • info@teplostil.kz</p>
+    <p class="text-sm text-zinc-500 mt-10">© 2026 Все права защищены. Продаём по системе Гранта Кардона</p>
+  </footer>
+
+  <script>
+    // Квиз
+    function selectType(type) {
+      document.getElementById('quiz-start').classList.add('hidden');
+      const result = document.getElementById('quiz-result');
+      result.classList.remove('hidden');
+      
+      const titles = ["", "Need Buyer", "Bargain Hunter", "Impulsive Buyer", "Wanderer", "Habitual Buyer"];
+      const texts = ["", 
+        "Ты хочешь тепло и комфорт уже этой зимой. Специальное предложение «Тёплый дом за 14 дней»", 
+        "Ты любишь считать деньги. Мы даём цену на 35% ниже штукатурки + 25 лет без ремонта", 
+        "Ты решаешь быстро. Скидка 15% действует 47 минут — жми кнопку!", 
+        "Хочешь увидеть 200+ готовых домов? Откроем закрытую галерею", 
+        "Строишь второй объект? Цена для строителей + бонус 10% на следующий дом"
+      ];
+      document.getElementById('result-title').textContent = titles[type];
+      document.getElementById('result-text').innerHTML = texts[type];
+    }
+
+    // Калькулятор
+    function calculate() {
+      const area = parseFloat(document.getElementById('area').value) || 180;
+      const save = Math.round(area * 55000);
+      document.getElementById('save').textContent = save.toLocaleString('ru-RU');
+      document.getElementById('result').classList.remove('hidden');
+    }
+
+    // Попап
+    function showPopup() { document.getElementById('popup').classList.remove('hidden'); }
+    function hidePopup() { document.getElementById('popup').classList.add('hidden'); }
+
+    function submitLead(e) {
+      e.preventDefault();
+      alert('✅ Заявка принята! Менеджер перезвонит через 3–7 минут. Готовься к самому тёплому и красивому фасаду в Алматы 🔥');
+      hidePopup();
+    }
+
+    // Авто-попап через 12 сек (как у Кардона)
+    setTimeout(() => { if (Math.random() > 0.3) showPopup(); }, 12000);
+
+    // Форма
+    document.getElementById('mainForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('✅ Заявка отправлена! Жди звонка в ближайшие минуты.');
+    });
+  </script>
+</body>
+</html>
